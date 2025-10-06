@@ -1,59 +1,43 @@
 #include <iostream>
-#include <Windows.h>
-#include <stdlib.h>
 #include <vector>
-#include <list>
+#include <string>
+#include <algorithm>
 
 using namespace std;
 
-void printStations(const list<const char*>& stations, int year) {
-    cout << year << " Station List:" << endl;
-    for (const auto& station : stations) {
-        cout << station << endl;
-    }
-    cout << endl;
-}
-
-// 挿入する位置を駅名の直前の駅名で指定して挿入する関数
-void insertStationAfter(list<const char*>& stations, const char* targetStation, const char* newStation) {
-    for (auto it = stations.begin(); it != stations.end(); ++it) {
-        if (strcmp(*it, targetStation) == 0) {
-            stations.insert(next(it), newStation);
-            return;
-        }
-    }
-    // 見つからなければ末尾に追加
-    stations.push_back(newStation);
+// 学籍番号（@より前）を取り出す関数
+string extractStudentID(const string& email) {
+    size_t pos = email.find('@');
+    if (pos == string::npos) return email; 
+    return email.substr(0, pos);
 }
 
 int main() {
-
-    // 1970年
-    list<const char*> stations_1970 = {
-        "Tokyo", "Kanda", "Akihabara", "Okachimachi", "Ueno", "Uguisudani",
-        "Nippori", "Tabata", "Komagome", "Sugamo", "Otsuka", "Ikebukuro",
-        "Mejiro", "Takadanobaba", "Shin-Okubo", "Shinjuku", "Yoyogi",
-        "Harajuku", "Shibuya", "Ebisu", "Meguro", "Gotanda", "Osaki",
-        "Shinagawa", "Tamachi", "Hamamatsucho", "Shimbashi", "Yurakucho"
+    
+    // 初期化
+    vector<string> emails = {
+        "k024g1017@g.neec.ac.jp","k024g0033@g.neec.ac.jp","k024g0057@g.neec.ac.jp","k024g0020@g.neec.ac.jp","k024g0109@g.neec.ac.jp",
+        "k024g1031@g.neec.ac.jp","k024g0004@g.neec.ac.jp","k024g0027@g.neec.ac.jp","k024g0058@g.neec.ac.jp","k022g0113@g.neec.ac.jp",
+        "k024g0007@g.neec.ac.jp","k024g0083@g.neec.ac.jp","k024g0110@g.neec.ac.jp","k024g0066@g.neec.ac.jp","k023g0029@g.neec.ac.jp",
+        "k024g1030@g.neec.ac.jp","k024g0106@g.neec.ac.jp","k024g0089@g.neec.ac.jp","k024g0101@g.neec.ac.jp","k024g0035@g.neec.ac.jp",
+        "k024g1025@g.neec.ac.jp","k024g0059@g.neec.ac.jp","k024g0006@g.neec.ac.jp","k023g0122@g.neec.ac.jp","k024g0028@g.neec.ac.jp",
+        "k024g1024@g.neec.ac.jp","k024g0108@g.neec.ac.jp","k024g0061@g.neec.ac.jp","k024g0104@g.neec.ac.jp","k024g0038@g.neec.ac.jp",
+        "k024g0032@g.neec.ac.jp","k024g0026@g.neec.ac.jp","k024g0001@g.neec.ac.jp","k024g0009@g.neec.ac.jp","k024g0112@g.neec.ac.jp",
+        "k024g0011@g.neec.ac.jp","k024g0085@g.neec.ac.jp","k024g0111@g.neec.ac.jp","k024g0045@g.neec.ac.jp","k024g0103@g.neec.ac.jp",
+        "k024g1002@g.neec.ac.jp","k024g0078@g.neec.ac.jp","k024g0044@g.neec.ac.jp","k024g0008@g.neec.ac.jp","k024g0075@g.neec.ac.jp",
+        "k024g0091@g.neec.ac.jp","k024g0064@g.neec.ac.jp","k024g0051@g.neec.ac.jp","k024g0093@g.neec.ac.jp","k024g0024@g.neec.ac.jp"
     };
 
-    // 2019年
-    list<const char*> stations_2019 = stations_1970;
+    // 学籍番号順でソート
+    sort(emails.begin(), emails.end(), [](const string& a, const string& b) {
+        return extractStudentID(a) < extractStudentID(b);
+        });
 
-    // 西日暮里駅
-    insertStationAfter(stations_2019, "Nippori", "Nishi-Nippori");
+    // 表示
+    cout << "Sorted email list by student ID:" << endl;
+    for (const auto& email : emails) {
+        cout << email << endl;
+    }
 
-    // 2022年
-    list<const char*> stations_2022 = stations_2019;
-
-    // 高輪ゲートウェイ駅
-    insertStationAfter(stations_2022, "Shinagawa", "Takanawa Gateway");
-
-    // 駅一覧を表示
-    printStations(stations_1970, 1970);
-    printStations(stations_2019, 2019);
-    printStations(stations_2022, 2022);
-
-
-	return 0;
+    return 0;
 }
