@@ -1,29 +1,47 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <windows.h>
 
-// 再帰的な賃金体系の計算
-int Recursive(int kyuuryou, int zikan, int kotei) {
-    if (kyuuryou >= kotei) {
-        printf("%d時間後に再帰的な賃金体系の方が得になります。\n", zikan);
-        return zikan;
-    }
+// コールバック関数のプロトタイプ宣言
+void (*Callback)(int result);  
 
-    // 現在の時給と比較基準を表示
-    printf("現在の時給: %d円、比較基準: %d円（%d時間目）\n", kyuuryou, kotei, zikan + 1);
-
-    // 次の時給を計算（前の時給 × 2 ? 50）
-    kyuuryou = kyuuryou * 2 - 50;
-
-    // 再帰的に次の時間の計算を行う（固定給も1時間分増やす）
-    return Recursive(kyuuryou, ++zikan, kotei + 1226);
+// サイコロの出目を決定する関数
+int roll_dice() {
+    return (rand() % 6) + 1;  
 }
 
-int main() {
-    int saiki = 100;     // 再帰的な初期時給
-    int ippan = 1226;    // 一般的な時給
-    int zikan = 0;       // 経過時間（初期値）
+// 判定を行うコールバック関数
+void judge_result(int result) {
 
-    // 再帰関数の呼び出し
-    int result = Recursive(saiki, zikan, ippan);
+    int input;
+
+    printf("サイコロの出目が奇数(1)か偶数(2)か入力:");
+    scanf_s("%d", &input);
+
+    printf("判定中...\n");
+
+    Sleep(3000);
+
+    if ((result % 2 == 1 && input == 1) || (result % 2 == 0 && input == 2)) {
+        printf("正解\n");
+    } else {
+        printf("不正解\n");
+    }
+
+    printf("サイコロの目は%d\n", result);
+}
+
+// メイン関数
+int main() {
+
+    srand((int)time(NULL));
+
+    int dice_result = roll_dice();
+
+    Callback = judge_result;  
+
+    Callback(dice_result);    
 
     return 0;
 }
