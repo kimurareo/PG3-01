@@ -1,43 +1,27 @@
-#include <cstdio>
+#include <stdio.h>
+#include "IShape.h"
+#include "Circle.h"
+#include "Rectangle.h"
 
-using namespace std;
+int main(void) {
 
-// 動物クラス
-class Animal {
-public:
-    // 鳴く関数（純粋仮想関数）
-    virtual void sound() const = 0;
-};
+    IShape* shape[2];
 
-// 犬クラス
-class Dog : public Animal {
-public:
-    void sound() const override {
-        printf("イヌ鳴き声：ワン\n");
-    }
-};
+    shape[0] = new Circle;
+    shape[1] = new Rectangle;
 
-// 猫クラス
-class Cat : public Animal {
-public:
-    void sound() const override {
-        printf("ネコ鳴き声：ニャー\n");
-    }
-};
+    printf("円の半径:4\n短形の底辺:2\n短形の高さ:3\n");
 
-int main() {
+    // 面積を計算
+    for (int i = 0; i < 2; i++)
+        shape[i]->Size();
 
-    // 動物クラスのポインタ
-    Animal* animal1 = new Dog();
-    Animal* animal2 = new Cat();
+    printf("\n");
 
-    animal1->sound();
-    animal2->sound();
+    // 面積を画面に表示
+    for (int i = 0; i < 2; i++)
+        shape[i]->Draw();
 
-    delete animal1;
-    delete animal2;
 
     return 0;
 }
-
-
